@@ -12,6 +12,7 @@ Diting 面向需要看、读、找、操作和记住页面的 agent。它是本�
 - [HTTP API](HTTP-API)
 - [CDP 与 Playwright](CDP-and-Playwright)
 - [基准](Benchmarks)
+- [报告](Reports.zh-CN)
 - [English home](Home)
 
 ## 协议面

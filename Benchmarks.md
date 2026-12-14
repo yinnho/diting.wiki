@@ -33,3 +33,7 @@ The README section for the unreleased `v0.15.0` tree reports 867 / 870 cases (99
 ## Agent E2E suite on v0.14.0
 
 The README's reproducible 10-task agent suite on v0.14.0 reports 10 / 10 completion for Diting native primitives, engine latency p50 88.9 ms, cold / peak RSS 43.5 MB / 101.9 MB, and 1,517 LLM context tokens against 18,907 for a CDP screenshot and DOM loop. This is the project's own suite.
+
+## Existing report pages
+
+Charts and the earlier report figures, including the 192-site mixed run, are on [Reports](Reports) and [报告（中文）](Reports.zh-CN).

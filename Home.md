@@ -12,6 +12,7 @@ The latest published release is [v0.14.0](https://github.com/yinnho/diting/relea
 - [HTTP API](HTTP-API)
 - [CDP and Playwright](CDP-and-Playwright)
 - [Benchmarks](Benchmarks)
+- [Reports](Reports)
 - [中文首页](Home.zh-CN)
 
 ## Protocol faces
