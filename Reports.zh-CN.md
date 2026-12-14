@@ -56,3 +56,8 @@ WebMainBench，545 个样本，不使用 LLM：
 | 本地 `final5`，有效 GT | 68.40% | 排除 `reference_error`；`code_edit` 93.43%（n=107） |
 
 这三组 WebMainBench 数字的计分范围不同，不能合成一个数。
+
+## 已有报告原文
+
+- [全维度实测总报告（2026-12-12）](Full-Test-Report-20261212)
+- [WPT 夹具集与 WebMCP 专项实测报告（2026-12-12）](WPT-Fixture-Report-20261212)

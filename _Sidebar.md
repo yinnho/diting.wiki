@@ -8,5 +8,7 @@
 - [Benchmarks](Benchmarks)
 - [Reports](Reports)
 - [报告（中文）](Reports.zh-CN)
+- [全维度实测总报告 2026-12-12](Full-Test-Report-20261212)
+- [WPT 夹具专项报告 2026-12-12](WPT-Fixture-Report-20261212)
 
 Latest published release: [v0.14.0](https://github.com/yinnho/diting/releases/tag/v0.14.0)

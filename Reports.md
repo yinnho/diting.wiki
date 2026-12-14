@@ -56,3 +56,8 @@ WebMainBench, 545 samples, no LLM:
 | Local `final5`, valid ground truth | 68.40% | Excludes `reference_error`; `code_edit` 93.43% (n=107) |
 
 These three WebMainBench figures use different scoring scopes and should not be collapsed into one number.
+
+## Original reports
+
+- [Full test report, 2026-12-12](Full-Test-Report-20261212)
+- [WPT fixture and WebMCP report, 2026-12-12](WPT-Fixture-Report-20261212)
