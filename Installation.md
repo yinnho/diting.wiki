@@ -2,7 +2,15 @@
 
 The latest published release is **[v0.15.0](https://github.com/yinnho/diting/releases/tag/v0.15.0)**. The installer resolves GitHub's latest release automatically.
 
-## One-line installer (recommended)
+## Homebrew (macOS & Linux — recommended)
+
+```bash
+brew install yinnho/tap/diting
+```
+
+Official tap: [`yinnho/homebrew-tap`](https://github.com/yinnho/homebrew-tap) (SHA-256 verified release archives for macOS Apple Silicon/Intel and Linux `x86_64`/`arm64`).
+
+## One-line installer (all 5 platforms including Windows git-bash)
 
 Download the script, inspect it, then run it. The installer detects your platform, verifies SHA-256 checksums, and runs `diting doctor`.
 
