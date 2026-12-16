@@ -1,36 +1,48 @@
 # Installation
 
-The latest published release is [v0.14.0](https://github.com/yinnho/diting/releases/tag/v0.14.0). The installer resolves GitHub's latest release, so it installs v0.14.0 until a newer release is published.
+The latest published release is **[v0.15.0](https://github.com/yinnho/diting/releases/tag/v0.15.0)**. The installer resolves GitHub's latest release automatically.
 
-## Installer
+## One-line installer (recommended)
 
-Download the script, read it, then run it. The installer picks the platform, checks the SHA-256, and runs `diting doctor`.
+Download the script, inspect it, then run it. The installer detects your platform, verifies SHA-256 checksums, and runs `diting doctor`.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/yinnho/diting/main/install.sh -o install.sh
 less install.sh && sh install.sh
 ```
 
-Supported targets include macOS (Apple Silicon and Intel), Linux (x86_64 and arm64), and Windows via git-bash.
+Prebuilt 5-platform release archives (`.tar.gz` / `.zip` + `.sha256`) are published on [GitHub Releases](https://github.com/yinnho/diting/releases/latest):
 
-Release archives are also on the [latest release](https://github.com/yinnho/diting/releases/latest).
+- macOS Apple Silicon (`aarch64-apple-darwin`)
+- macOS Intel (`x86_64-apple-darwin`)
+- Linux x86_64 glibc (`x86_64-unknown-linux-gnu`)
+- Linux arm64 musl (`aarch64-unknown-linux-musl`)
+- Windows x86_64 (`x86_64-pc-windows-msvc`)
 
 ## Build from source
 
+The runnable engine binary crate is **`diting-browser`** (not `-p diting`, which is the facade library):
+
 ```bash
-cargo build --release --features stealth,screenshot
+cargo build --release -p diting-browser --features stealth,screenshot
+./target/release/diting
 ```
 
-## Start and check
+## Start, bind address, and flags
 
-`diting` listens on `0.0.0.0:8089`. From the same machine, call it at `http://127.0.0.1:8089`.
+By default, `diting` listens on `0.0.0.0:8089`. Override the bind address with the `DITING_BIND` environment variable (there is no `--port` flag):
 
 ```bash
-diting
+DITING_BIND=127.0.0.1:8089 diting
 curl -sS http://127.0.0.1:8089/health
+curl -sS http://127.0.0.1:8089/doctor
 ```
 
-`GET /doctor` reports which capabilities are compiled in, such as screenshot and stealth.
+Useful environment / CLI controls:
+
+- `DITING_BIND=127.0.0.1:8089` — restrict listener to loopback or choose a custom port.
+- `--disable-webmcp` or `DITING_WEBMCP=0` — turn off native WebMCP (enabled by default).
+- `GET /doctor` — inspect compiled capabilities (`screenshot`, `stealth`, `authoring`) and runtime status.
 
 ## First calls
 

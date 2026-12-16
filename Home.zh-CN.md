@@ -1,37 +1,38 @@
 # Diting
 
-**给 agent 用的信息引擎。** 一个 Rust 二进制，自带 V8，以及自己的 HTTP/CSS/layout/paint。不依赖 Chromium。
+**面向 AI Agent 的单二进制信息引擎。** 一个 Rust 可执行文件，内置 V8（`rusty_v8`）以及自研 HTTP/TLS/CSS/布局/CPU 绘制栈。零 Chromium，零 Docker。
 
-Diting 面向需要看、读、找、操作和记住页面的 agent。它是本地、可自托管的引擎，不是 Chrome 的替代品，也不是托管浏览器平台。
+Diting 面向需要看、读、找、操作和记住页面的 Agent。它是本地、可自托管的引擎——不是像素级 Chrome 替代品，也不是托管浏览器云平台。
 
-当前最新正式发布版本是 [v0.14.0](https://github.com/yinnho/diting/releases/tag/v0.14.0)。一行安装器安装的是最新正式发布版本。`main` 上的工作区版本是 `0.15.0`，尚未正式发布。
+当前最新正式发布版本是 **[v0.15.0](https://github.com/yinnho/diting/releases/tag/v0.15.0)**（提供 macOS arm64/x86_64、Linux x86_64/arm64-musl、Windows x86_64 五平台预编译包）。
 
 ## 从这里开始
 
 - [安装](Installation)
 - [HTTP API](HTTP-API)
 - [CDP 与 Playwright](CDP-and-Playwright)
-- [基准](Benchmarks)
-- [报告](Reports.zh-CN)
+- [WebMCP](WebMCP)
+- [基准数据](Benchmarks)
+- [官方上游 WPT Tier-A 47 套件实测（v0.15.0）](Upstream-WPT-Tier-A-v0.15.0)
+- [图表与报告](Reports.zh-CN)
 - [English home](Home)
 
 ## 协议面
 
-HTTP 和 CDP 是当前的协议面，原生 WebMCP 默认开启。
+HTTP 与 CDP 共用同一端口（`8089`），原生 WebMCP 默认开启。
 
-- **HTTP。** 启动 `diting` 后，用普通 REST 访问 8089 端口。任何 HTTP 客户端都可以调用。
-- **CDP。** Playwright 可以用 `chromium.connectOverCDP("http://127.0.0.1:8089")` 接入。
-- **原生 WebMCP。** 引擎可以发现并调用页面上的工具。这不是原生 MCP server。仓库里有一个示例桥，把页面的 WebMCP 工具接到 MCP JSON-RPC stdio。
+- **HTTP。** 启动 `diting` 后直接通过普通 REST 调用 `http://127.0.0.1:8089`，任何语言或 Agent 工具均可直连。
+- **CDP。** Playwright 可通过 `chromium.connectOverCDP("http://127.0.0.1:8089")` 直接接入（含 `browser.new_context()`），`v0.15.0` 可运行 CDP 冒烟测试 **62 / 62（100%）** 通过。
+- **原生 WebMCP。** 支持命令式 `document.modelContext`、声明式 HTML `<form toolname="...">` 零 JS 表单工具与 CDP `WebMCP` 域（60s 档 **71 / 71**）。原生 WebMCP 本身不是 MCP server，仓库提供零依赖的 MCP JSON-RPC 2.0 stdio 桥接脚本（`examples/webmcp-demo/mcp_server.mjs`）。
 
-## 它能做什么
+## v0.15.0 核心亮点
 
-- 把页面读成 markdown，包括需要 JavaScript 的页面。
-- 聚合多个原生搜索引擎，其中包括中文网页搜索，并合并结果。
-- 用有状态会话处理登录和多步操作。
-- 回放已经录好的 flow，不再消耗模型 token。
-- 用内置渲染器截图。
-- 从编写的页面导出文档和视频。
+- **多 Isolate 可抢占 Web Workers**：按需为每个 `new Worker(...)` 懒创建独立 OS 线程 + 快照恢复的 `v8::Isolate`，`terminate()` 可在 `<= 5 ms` 内抢占死循环；无 Worker 页面零额外线程（冷启动 `/health` RSS **23.38 MB**，空载 CPU **0.00%**）。
+- **官方上游 WPT Tier-A 47 套件实测（`@ 006e026e82`）**：单次无重试通过 **7,359 / 10,167（72.38%）**、子断言 **1,429,688 / 1,462,366（97.77%）**（[47 套件明细看板](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md)）。明确说明：这是精选 47 套件子集，不是完整上游 WPT 全仓库。
+- **Agent 上下文与能耗优势**：仓内可复现 10 项多步 Agent 任务 **10 / 10** 全过，比 CDP 截图+DOM 循环节省 **92.0%** LLM 上下文 Token（`1,517` vs `18,907`）；原生 WebMCP 示例减少 **86.8%** Token。
+- **65 轮全引擎安全与健壮性加固**：覆盖 V8/WebIDL/DOM/CSS/布局/XPath 递归上限、OOM 炸弹防护、`v8::Private` 内部标志隔离、DNS 后 SSRF 校验及 CSP3/Trusted Types/同源隔离。
+- **21 引擎原生聚合搜索（含中文互联网）、0-Token Flow 确定性回放、CPU 截图与文档/视频导出**（HTML 转 PDF/PPTX/DOCX/MP4）。
 
-源码和路由说明见 [README.zh-CN](https://github.com/yinnho/diting/blob/main/README.zh-CN.md)、[agent 指南](https://github.com/yinnho/diting/blob/main/SKILL.md)、[讨论：What Diting is](https://github.com/yinnho/diting/discussions/99)。
+源码与接口文档见 [README.zh-CN](https://github.com/yinnho/diting/blob/main/README.zh-CN.md)、[SKILL.md](https://github.com/yinnho/diting/blob/main/SKILL.md)、[SECURITY.md](https://github.com/yinnho/diting/blob/main/SECURITY.md)、[Discussions](https://github.com/yinnho/diting/discussions)。
 
 Apache-2.0。

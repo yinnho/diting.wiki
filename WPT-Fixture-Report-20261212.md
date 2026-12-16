@@ -1,4 +1,4 @@
-> 本页是 2026-12-12 已有的《Diting 信息引擎 WPT 夹具集与 WebMCP 专项实测报告》，按当时原文发布，不是最新一轮实测。原文实测基线是 `diting v0.13.0`（`695f6df8`）。当前最新正式发布是 [v0.14.0](https://github.com/yinnho/diting/releases/tag/v0.14.0)。这里的 `moli-wpt-compat` 是 1,311 项夹具集，不是完整上游 WPT。
+> 本页是 2026-12-12 已有的《Diting 信息引擎 WPT 夹具集与 WebMCP 专项实测报告》，按当时原文发布，不是最新一轮实测。原文实测基线是 `diting v0.13.0`（`695f6df8`）。当前最新正式发布是 [v0.15.0](https://github.com/yinnho/diting/releases/tag/v0.15.0)，最新 47 套件上游 WPT 实测见 [Upstream WPT Tier-A (v0.15.0)](Upstream-WPT-Tier-A-v0.15.0)。这里的 `moli-wpt-compat` 是 1,311 项夹具集，不是完整上游 WPT。
 
 # Diting 信息引擎 WPT 夹具集与 WebMCP 专项实测报告（对外宣传核校版）
 

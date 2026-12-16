@@ -1,19 +1,19 @@
 # HTTP API
 
-HTTP is a current protocol face. A local `diting` process serves plain REST. The examples use `http://127.0.0.1:8089`.
+HTTP is a primary protocol face. A local `diting` process serves plain JSON REST on `http://127.0.0.1:8089` (configurable via `DITING_BIND`).
 
 | Intent | Route |
 | --- | --- |
-| Health | `GET /health` |
+| Health & build commit | `GET /health` |
 | Compiled capabilities | `GET /doctor` |
-| Read one page | `POST /fetch` |
-| Search | `POST /search` |
+| Read one page (Markdown / text / HTML) | `POST /fetch` |
+| 21-engine meta-search | `POST /search` |
 | Run JavaScript once | `POST /eval` |
 | Click one element | `POST /click` |
-| Screenshot | `POST /screenshot` |
+| CPU screenshot | `POST /screenshot` |
 | Download a file | `POST /download` |
-| Multi-step session | `POST /session/create`, then snapshot, click, input, close |
-| Replay a recorded flow | `POST /flow/run` |
+| Multi-step session lifecycle | `POST /session/create`, `GET /session/{id}/snapshot`, `POST /session/{id}/input`, `POST /session/{id}/click`, `POST /session/{id}/eval`, `GET /session/{id}/cookies`, `GET /session/{id}/network`, `DELETE /session/{id}` |
+| Replay a recorded flow (0 tokens) | `POST /flow/run` |
 | Firecrawl-compatible scrape | `POST /v1/scrape` |
 
 ## Read a page
@@ -24,23 +24,22 @@ curl -sS -X POST http://127.0.0.1:8089/fetch \
   -d '{"url":"https://example.com","format":"markdown"}'
 ```
 
-For a page that renders with JavaScript, `js_extract` can pull structured data from the page.
+For JS-rendered pages, `js_extract` runs an extraction expression inside the page's V8 context and returns structured JSON.
 
-## Sessions
+## Stateful sessions
 
-Use a session when the task has several steps, such as a login or a form.
+Use a session when a workflow spans multiple steps (login, SPA filters, multi-page forms, XHR capture):
 
-1. `POST /session/create` with the start URL. The response includes `session_id`.
-2. `GET /session/{id}/snapshot` to get element refs such as `e1`.
-3. `POST /session/{id}/input` and `POST /session/{id}/click` using those refs.
-4. `POST /session/{id}/close` when finished.
+1. `POST /session/create` with `{"url": "..."}` (optionally seeding `cookies`). Returns `session_id`.
+2. `GET /session/{id}/snapshot` to inspect compact interactive element refs (`e1`, `e2`, ...).
+3. `POST /session/{id}/input`, `POST /session/{id}/click`, or `POST /session/{id}/eval` to interact.
+4. `GET /session/{id}/cookies` / `GET /session/{id}/network` to inspect cookies or captured XHR/Fetch calls.
+5. `DELETE /session/{id}` (or `POST /session/{id}/close`) when done.
 
-Cookies can be injected when a session is created, and exported later.
+## Flows (0-token replay)
 
-## Flows
+A flow is a JSON document of recorded session operations. Once an agent works out a multi-step workflow, it can be exported, edited, and replayed deterministically via `POST /flow/run` without spending LLM tokens.
 
-A flow is a JSON document of session steps. After an agent has worked out a path, that path can be exported, edited, and replayed with `POST /flow/run`. Replay does not spend model tokens.
+Flows are private, user-owned assets; this wiki does not host a public marketplace of site-specific flows.
 
-Flows are private assets of the person or organization that recorded them. This wiki does not list site-specific flows.
-
-The full route guide is [SKILL.md](https://github.com/yinnho/diting/blob/main/SKILL.md).
+See also: [CDP and Playwright](CDP-and-Playwright), [WebMCP](WebMCP), and the complete route guide in [SKILL.md](https://github.com/yinnho/diting/blob/main/SKILL.md).

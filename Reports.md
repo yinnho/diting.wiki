@@ -1,53 +1,56 @@
 # Reports
 
-These are existing Diting reports. They are not new measurements.
+Current published release: **[v0.15.0](https://github.com/yinnho/diting/releases/tag/v0.15.0)**. All charts below match the repository README and live [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md).
 
-The latest published release is [v0.14.0](https://github.com/yinnho/diting/releases/tag/v0.14.0). The workspace version `0.15.0` on `main` is not yet a published release.
+## v0.15.0 charts
 
-## Existing comparison charts
+### Official upstream WPT Tier-A 47-suite evolution
 
-The charts below are the ones already published in the repository README.
+![Diting v0.15.0 official upstream WPT Tier-A 47-suite progression from 43.97% to 72.38% (7,359 / 10,167 cases; 97.77% subtests). Curated 47-suite core subset, not full upstream WPT.](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig4-wpt-tier-a-evolution-en.png)
+
+Single unadjusted run on `v0.15.0` (`4d279c2f`, `web-platform-tests @ 006e026e82`): **7,359 / 10,167 cases (72.38%)**, **1,429,688 / 1,462,366 subtests (97.77%)**; non-`encoding` 46 suites **6,079 / 8,855 (68.65%)**. Full breakdown: [Upstream WPT Tier-A (v0.15.0)](Upstream-WPT-Tier-A-v0.15.0) and [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md).
+
+### v0.15.0 AI Agent token efficiency & WebMCP overview
+
+![Diting v0.15.0 AI Agent 4-metric E2E benchmark (-92.0% context tokens), native WebMCP (-86.8% tokens), and multi-Isolate cold RSS (23.38 MB).](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig5-v0150-agent-overview-en.png)
+
+Reproducible 10-task local agent E2E benchmark (`node bench/agent-e2e/run_agent_bench.mjs --suite core`): **10 / 10** completion, **1,517 vs. 18,907 tokens (-92.0%)**, **88.9 ms** p50 engine latency, **23.38 MB** cold `/health` RSS, **101.9 MB** peak RSS. Native WebMCP demo (`examples/webmcp-demo/`): **3 trips / 0 screenshots / 470 tokens (-86.8%)** vs. **14 trips / 3 screenshots / 3,551 tokens**.
+
+## Additional comparison charts
 
 ### Lexbench-Headless-Browser 0.4.2
 
-![Lexbench 0.4.2 pass rate over 1,928 tasks: Chrome for Testing 155.0.8059.79 100.00%, Moli 1.1.28 100.00%, Diting 0.12.1 99.90% (self-test, k=1, not on the official table), Lightpanda 1.0.1 81.38%, Obscura 0.2.4 60.22%. The October Moli 1.1.17 figure of 93.10% is superseded and shown for history only. Diting is k=1 vs official k=3; not an official ranking.](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig1-lexbench-0.4.2-en.png)
+![Lexbench 0.4.2 pass rate over 1,928 tasks: Chrome for Testing 155.0.8059.79 100.00%, Moli 1.1.28 100.00%, Diting 0.12.1 99.90% (self-test, k=1, not on the official table), Lightpanda 1.0.1 81.38%, Obscura 0.2.4 60.22%. Not an official ranking.](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig1-lexbench-0.4.2-en.png)
 
-Diting 0.12.1 (`dab532f4`) passed 1,926 / 1,928 (99.90%) in a single self-test run (k=1). Chrome for Testing 155.0.8059.79 and Moli 1.1.28 are 1,928 / 1,928 (100.00%) on the official table (k=3). This is not an official ranking.
+Diting passed **1,926 / 1,928 (99.90%)** in a single self-test run (`k=1`), re-verified on `v0.13`–`v0.15`. Chrome for Testing 155.0.8059.79 and Moli 1.1.28 are `1,928 / 1,928 (100.00%)` on the official `k=3` table. Official `k=3` submission requested at [`lexmount/Lexbench-Headless-Browser#43`](https://github.com/lexmount/Lexbench-Headless-Browser/issues/43). This is **not an official ranking**.
 
-### moli-wpt-compat fixture set
+### `moli-wpt-compat` fixture set
 
-![Diting pass rate on the moli-wpt-compat 1,311-fixture set, from Wave 7C to Wave 7G / v0.13.0. This fixture set is not the full upstream WPT.](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig2-wpt-compat-evolution-en.png)
+![Diting pass rate on the moli-wpt-compat 1,311-fixture set. This fixture set is not the full upstream WPT.](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig2-wpt-compat-evolution-en.png)
 
-The 2026-12-12 report for v0.13.0 records **1,278 / 1,311 (97.48%)** at the default 15s cap and **1,280 / 1,311 (97.64%)** at the 60s cap. The fixture set is 866 upstream fixtures plus 445 ported fixtures. It is not the full upstream WPT repository.
+- `v0.15.0` (60s cap): **1,281 / 1,311 (97.71%)**, **139,123 / 139,200 subtests (99.94%)**.
+- Earlier `v0.13.0` / `v0.14.0` baseline: **1,278 / 1,311 (97.48%)** at 15s cap, **1,280 / 1,311 (97.64%)** at 60s cap.
+- Native WebMCP: **69 / 71 (97.18%)** at 15s cap, **71 / 71 (100.00%)** at 60s cap.
+- CDP smoke (`final12_cdp_smoke_65`): **62 / 62 (100.0%)** runnable engine groups on `v0.15.0` (up from `61 / 65` on `v0.13.0`).
 
-The same report records WebMCP at 69 / 71 (97.18%) at 15s and 71 / 71 (100.00%) at 60s, and the CDP smoke suite `final12_cdp_smoke_65` at 61 / 65.
+### Speed and resource use (team self-test)
 
-Later published figures are on [Benchmarks](Benchmarks): v0.14.0 official upstream core suites 866 / 870 cases (99.54%) across 18 core suites. That core-suite figure is also not the full upstream WPT repository.
+![Diting vs Headless Chrome speed and resource use, team self-test. Good network 7.6x, slow network 5.4x.](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig3-selftest-efficiency-en.png)
 
-### Speed and resource use
+Team self-test on the same 20 pages (not a third-party benchmark). Time to agent-usable text p50: `532 ms` vs. `4,053 ms` on a good network (`7.6x`) and `2,192 ms` vs. `11,854 ms` on a slow network (`5.4x`).
 
-![Diting vs Headless Chrome speed and resource use, team self-test. Good network 7.6×, slow network 5.4×.](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig3-selftest-efficiency-en.png)
+## 192-site mixed top-sites run (pre-v0.15.0 snapshot `3dfa04a8`)
 
-This is a team self-test on the same 20 pages, not a third-party benchmark. Time to agent-usable text p50 is 532 ms vs 4,053 ms on a good network (7.6×) and 2,192 ms vs 11,854 ms on a slow network (5.4×).
-
-## 192-site mixed top-sites run
-
-This existing run used a local binary that reported `diting 0.15.0`, associated with commit `3dfa04a8`. It is not a published-release result.
-
-The timeout was 15 seconds. The seed list has 200 unique domains. 18 domains were unreachable for both Diting targets, so 182 sites were counted.
+Timeout: 15 seconds. Seed list: 200 unique domains; 18 domains were unreachable for both Diting targets, so 182 sites were counted.
 
 | Mode | Useful pages | Of 200 seeds | Of 182 counted sites | Script rate over 192 | Median time on successful pages | Median peak RSS on successful pages |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Diting fetch (default auto) | 133 | 133 / 200 (66.5%) | 133 / 182 (73.08%) | 133 / 192 (69.27%) | 2.91 s | 69.8 MiB |
 | Diting CDP | 117 | 117 / 200 (58.5%) | 117 / 182 (64.29%) | 117 / 192 (60.94%) | 5.31 s | 269.0 MiB |
 
-Fetch useful pages by region, of the counted sites: Chinese 65 / 91, international 68 / 91. CDP: Chinese 64 / 91, international 53 / 91.
+Fetch useful pages by region (of counted sites): Chinese `65 / 91`, international `68 / 91`. CDP: Chinese `64 / 91`, international `53 / 91`. Published Moli (`103 / 192 = 53.6%`) and Chrome Headless (`101 / 192 = 52.6%`) baselines were not rerun in this measurement and do not share the same denominator as `133 / 182`.
 
-Moli's published baseline is 103 / 192 (53.6%), and Chrome Headless's published baseline is 101 / 192 (52.6%). Those baselines were not rerun in this measurement. The script's "over 192" rates use a fixed divisor of 192, not the 182 sites counted here and not the 200 seeds. 69.27% does not use the same denominator as the published 53.6%.
-
-## Other existing figures from the 2026-12-12 report
-
-WebMainBench, 545 samples, no LLM:
+## WebMainBench (545 samples, no LLM)
 
 | Batch | Overall | Note |
 | --- | ---: | --- |
@@ -55,9 +58,7 @@ WebMainBench, 545 samples, no LLM:
 | Local `final5`, strict full set | 44.62% | Includes `reference_error=0` |
 | Local `final5`, valid ground truth | 68.40% | Excludes `reference_error`; `code_edit` 93.43% (n=107) |
 
-These three WebMainBench figures use different scoring scopes and should not be collapsed into one number.
-
-## Original reports
+## Historical archive (2026-12-12)
 
 - [Full test report, 2026-12-12](Full-Test-Report-20261212)
 - [WPT fixture and WebMCP report, 2026-12-12](WPT-Fixture-Report-20261212)

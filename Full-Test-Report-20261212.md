@@ -1,4 +1,4 @@
-> 本页是 2026-12-12 已有的《Diting 信息引擎全维度实测总报告》，按当时原文发布，不是最新一轮实测。原文写作时的发布版本是 `diting v0.13.0`。当前最新正式发布是 [v0.14.0](https://github.com/yinnho/diting/releases/tag/v0.14.0)。
+> 本页是 2026-12-12 已有的《Diting 信息引擎全维度实测总报告》，按当时原文发布，不是最新一轮实测。原文写作时的发布版本是 `diting v0.13.0`。当前最新正式发布是 [v0.15.0](https://github.com/yinnho/diting/releases/tag/v0.15.0)，最新 47 套件实测见 [Upstream WPT Tier-A (v0.15.0)](Upstream-WPT-Tier-A-v0.15.0)。
 >
 > 原文 Lexbench 对照表里的 Moli 1.1.17（93.10%）是当时官方 0.4.2 报告中的数字，后来已被 Moli 1.1.28 的 1,928 / 1,928（100.00%，k=3）取代。当前官方对照见 [Benchmarks](Benchmarks)。
 

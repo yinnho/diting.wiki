@@ -5,10 +5,14 @@
 - [Installation](Installation)
 - [HTTP API](HTTP-API)
 - [CDP and Playwright](CDP-and-Playwright)
+- [WebMCP](WebMCP)
 - [Benchmarks](Benchmarks)
+- [Upstream WPT Tier-A (v0.15.0)](Upstream-WPT-Tier-A-v0.15.0)
 - [Reports](Reports)
 - [报告（中文）](Reports.zh-CN)
+
+**Historical Archive (2026-12-12)**
 - [全维度实测总报告 2026-12-12](Full-Test-Report-20261212)
 - [WPT 夹具专项报告 2026-12-12](WPT-Fixture-Report-20261212)
 
-Latest published release: [v0.14.0](https://github.com/yinnho/diting/releases/tag/v0.14.0)
+Latest published release: [v0.15.0](https://github.com/yinnho/diting/releases/tag/v0.15.0)
