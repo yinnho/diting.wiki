@@ -1,19 +1,19 @@
 # Benchmarks
 
-All figures below correspond to the latest published release **[v0.15.0](https://github.com/yinnho/diting/releases/tag/v0.15.0)** (`4d279c2f` / `c9fd7b72`) unless explicitly labeled as an earlier measurement. Scope boundaries and caveats are stated next to every number.
+All figures below correspond to the latest published release **[v0.16.0](https://github.com/yinnho/diting/releases/tag/v0.16.0)** (`5c113cca` / `34410c5b` / `d1e66062`) unless explicitly labeled as an earlier measurement. Scope boundaries and caveats are stated next to every number.
 
-## 1. Official upstream `web-platform-tests` Tier-A 47-suite core pack (`v0.15.0`)
+## 1. Official upstream `web-platform-tests` Tier-A 47-suite core pack (`v0.16.0`)
 
 Measured in a single unadjusted run against unmodified official Python `wptserve` (`web-platform-tests @ 006e026e82`, `10,167` executable testharness cases; `1,757` non-testharness files excluded). **This is a curated 47-suite core web-platform subset, not the full multi-ten-thousand-file upstream WPT repository.**
 
 | Scope | Cases Passed | Case Rate | Subtests Passed | Subtest Rate |
 | --- | ---: | ---: | ---: | ---: |
-| **All 47 Tier-A suites** | **7,359 / 10,167** | **72.38%** | **1,429,688 / 1,462,366** | **97.77%** |
-| **Non-`encoding` 46 suites** | **6,079 / 8,855** | **68.65%** | **279,465 / 311,961** | **89.58%** |
+| **All 47 Tier-A suites** | **8,256 / 10,167** | **81.20%** | **1,449,414 / 1,465,330** | **98.91%** |
+| **Non-`encoding` 46 suites** | **6,962 / 8,855** | **78.62%** | **297,817 / 313,602** | **94.97%** |
 
-- Progression from initial Tier-A baseline: **43.97% -> 72.38% (+2,897 cases)**.
-- **5 suites at 100%** (`html/webappapis/atob`, `structured-clone`, `timers`, `urlpattern`, `user-timing`), **11 suites >= 90%**, **19 suites >= 80%**.
-- Full suite-by-suite table and repro command: [Upstream WPT Tier-A (v0.15.0)](Upstream-WPT-Tier-A-v0.15.0) and live [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md).
+- Progression from initial Tier-A baseline: **43.97% -> 81.20% (+3,794 cases; +897 vs. `v0.15.0`)**.
+- **6 suites at 100%** (`WebCryptoAPI` 338/338 · 70,992/70,992 subtests, `user-timing` 59/59, `html/webappapis/timers` 27/27, `urlpattern` 10/10, `structured-clone` 3/3, `atob` 2/2), **13 suites >= 90%**, **28 suites >= 80%**.
+- Full suite-by-suite table and repro command: [Upstream WPT Tier-A (v0.16.0)](Upstream-WPT-Tier-A-v0.16.0), [interactive scorecard](https://diting.aginx.net/wpt.html), and live [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md).
 
 ## 2. Official upstream WPT 18-suite baseline (`@ 645ac95d20`)
 

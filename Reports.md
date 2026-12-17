@@ -1,14 +1,14 @@
 # Reports
 
-Current published release: **[v0.15.0](https://github.com/yinnho/diting/releases/tag/v0.15.0)**. All charts below match the repository README and live [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md).
+Current published release: **[v0.16.0](https://github.com/yinnho/diting/releases/tag/v0.16.0)**. All charts below match the repository README and live [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md).
 
-## v0.15.0 charts
+## v0.16.0 charts
 
 ### Official upstream WPT Tier-A 47-suite evolution
 
-![Diting v0.15.0 official upstream WPT Tier-A 47-suite progression from 43.97% to 72.38% (7,359 / 10,167 cases; 97.77% subtests). Curated 47-suite core subset, not full upstream WPT.](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig4-wpt-tier-a-evolution-en.png)
+![Diting v0.16.0 official upstream WPT Tier-A 47-suite progression from 43.97% to 81.20% (8,256 / 10,167 cases; 98.91% subtests; WebCryptoAPI 100%). Curated 47-suite core subset, not full upstream WPT.](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig4-wpt-tier-a-evolution-en.png)
 
-Single unadjusted run on `v0.15.0` (`4d279c2f`, `web-platform-tests @ 006e026e82`): **7,359 / 10,167 cases (72.38%)**, **1,429,688 / 1,462,366 subtests (97.77%)**; non-`encoding` 46 suites **6,079 / 8,855 (68.65%)**. Full breakdown: [Upstream WPT Tier-A (v0.15.0)](Upstream-WPT-Tier-A-v0.15.0) and [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md).
+Single unadjusted run on `v0.16.0` (`5c113cca`, `web-platform-tests @ 006e026e82`): **8,256 / 10,167 cases (81.20%, +897 vs. `v0.15.0`)**, **1,449,414 / 1,465,330 subtests (98.91%)**; non-`encoding` 46 suites **6,962 / 8,855 (78.62%)**; `WebCryptoAPI` **338 / 338 (100.0%)**. Full breakdown: [Upstream WPT Tier-A (v0.16.0)](Upstream-WPT-Tier-A-v0.16.0), [interactive scorecard](https://diting.aginx.net/wpt.html), and [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md).
 
 ### v0.15.0 AI Agent token efficiency & WebMCP overview
 

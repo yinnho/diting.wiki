@@ -1,3 +1,5 @@
+> **Superseded by [Upstream WPT Tier-A (v0.16.0)](Upstream-WPT-Tier-A-v0.16.0)** (`8,256 / 10,167 = 81.20%`, `WebCryptoAPI 338/338 = 100.0%`). Kept below as historical archive.
+
 # Upstream WPT Tier-A 47-Suite Report (`v0.15.0`)
 
 ![Diting v0.15.0 official upstream WPT Tier-A 47-suite progression from 43.97% to 72.38%](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig4-wpt-tier-a-evolution-en.png)

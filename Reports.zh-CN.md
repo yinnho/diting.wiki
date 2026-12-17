@@ -1,14 +1,14 @@
 # 图表与报告（中文）
 
-当前最新正式发布版本：**[v0.15.0](https://github.com/yinnho/diting/releases/tag/v0.15.0)**。以下图表均与仓库 README 及实时 [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md) 保持一致。
+当前最新正式发布版本：**[v0.16.0](https://github.com/yinnho/diting/releases/tag/v0.16.0)**。以下图表均与仓库 README 及实时 [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md) 保持一致。
 
-## v0.15.0 核心图表
+## v0.16.0 核心图表
 
 ### 官方上游 WPT Tier-A 47 套件实测演进
 
-![Diting v0.15.0 官方上游 WPT Tier-A 47 套件演进（43.97% -> 72.38%，7,359 / 10,167 用例，子断言 97.77%）。明确说明为精选 47 套件核心子集，非完整上游 WPT。](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig4-wpt-tier-a-evolution.png)
+![Diting v0.16.0 官方上游 WPT Tier-A 47 套件演进（43.97% -> 81.20%，8,256 / 10,167 用例，子断言 98.91%，WebCryptoAPI 100%）。明确说明为精选 47 套件核心子集，非完整上游 WPT。](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig4-wpt-tier-a-evolution.png)
 
-`v0.15.0`（提交 `4d279c2f`，`web-platform-tests @ 006e026e82`）单次无重试实测：**7,359 / 10,167 用例（72.38%）**、**1,429,688 / 1,462,366 子断言（97.77%）**；排除 `encoding` 后其余 46 套件 **6,079 / 8,855（68.65%）**。详见 [Upstream WPT Tier-A (v0.15.0)](Upstream-WPT-Tier-A-v0.15.0) 与 [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md)。
+`v0.16.0`（提交 `5c113cca`，`web-platform-tests @ 006e026e82`）单次无重试实测：**8,256 / 10,167 用例（81.20%，较 `v0.15.0` +897 题）**、**1,449,414 / 1,465,330 子断言（98.91%）**；排除 `encoding` 后其余 46 套件 **6,962 / 8,855（78.62%）**；`WebCryptoAPI` **338 / 338（100.0%）**。详见 [Upstream WPT Tier-A (v0.16.0)](Upstream-WPT-Tier-A-v0.16.0)、[交互看板](https://diting.aginx.net/wpt.html) 与 [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md)。
 
 ### v0.15.0 Agent Token 效率与多 Isolate 总览
 

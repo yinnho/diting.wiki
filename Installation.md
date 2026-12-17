@@ -1,6 +1,6 @@
 # Installation
 
-The latest published release is **[v0.15.0](https://github.com/yinnho/diting/releases/tag/v0.15.0)**. The installer resolves GitHub's latest release automatically.
+The latest published release is **[v0.16.0](https://github.com/yinnho/diting/releases/tag/v0.16.0)**. The installer resolves GitHub's latest release automatically.
 
 ## Homebrew (macOS & Linux — recommended)
 
@@ -36,14 +36,17 @@ cargo build --release -p diting-browser --features stealth,screenshot
 ./target/release/diting
 ```
 
-## Start, bind address, and flags
+## Start, bind address, MCP stdio, and flags
 
-By default, `diting` listens on `0.0.0.0:8089`. Override the bind address with the `DITING_BIND` environment variable (there is no `--port` flag):
+By default, `diting` listens on `0.0.0.0:8089`. Override the bind address with the `DITING_BIND` environment variable (there is no `--port` flag), or start the built-in 15-tool MCP JSON-RPC 2.0 stdio server directly with `diting mcp` (zero Node.js):
 
 ```bash
 DITING_BIND=127.0.0.1:8089 diting
 curl -sS http://127.0.0.1:8089/health
 curl -sS http://127.0.0.1:8089/doctor
+
+# Or run the built-in 15-tool MCP stdio server directly (official MCP Registry: io.github.yinnho/diting)
+diting mcp
 ```
 
 Useful environment / CLI controls:
