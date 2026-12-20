@@ -4,7 +4,7 @@
 
 Diting is built for agents that need to see, read, find, act, and remember a page. It is a local, self-hosted engine — not a hosted multi-tenant browser platform.
 
-The latest published release is **[v0.17.0](https://github.com/yinnho/diting/releases/tag/v0.17.0)** (5-platform prebuilt binaries: macOS arm64/x86_64, Linux x86_64/arm64-musl, Windows x86_64; Homebrew tap `brew install yinnho/tap/diting`; Scoop `yinnho/scoop-bucket`; AUR `diting-bin`; official MCP Registry `io.github.yinnho/diting@0.17.0`).
+The latest published release is **[v0.17.0](https://github.com/yinnho/diting/releases/tag/v0.17.0)** (4-platform prebuilt binaries: macOS Apple Silicon arm64, Linux x86_64/arm64-musl, Windows x86_64; Homebrew tap `brew install yinnho/tap/diting`; Scoop `yinnho/scoop-bucket`; AUR `diting-bin`; official MCP Registry `io.github.yinnho/diting@0.17.0`).
 
 ## Start here
 

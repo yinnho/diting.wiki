@@ -4,7 +4,7 @@
 
 Diting 面向需要看、读、找、操作和记住页面的 Agent，坚持本地/自托管单二进制路线，不另开托管浏览器云平台。
 
-当前最新正式发布版本是 **[v0.17.0](https://github.com/yinnho/diting/releases/tag/v0.17.0)**（五平台预编译包、Homebrew `brew install yinnho/tap/diting`、Scoop `yinnho/scoop-bucket`、AUR `diting-bin`、官方 MCP Registry `io.github.yinnho/diting@0.17.0`）。
+当前最新正式发布版本是 **[v0.17.0](https://github.com/yinnho/diting/releases/tag/v0.17.0)**（四平台预编译包、Homebrew `brew install yinnho/tap/diting`、Scoop `yinnho/scoop-bucket`、AUR `diting-bin`、官方 MCP Registry `io.github.yinnho/diting@0.17.0`）。
 
 ## 从这里开始
 
