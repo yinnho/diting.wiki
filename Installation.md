@@ -1,6 +1,6 @@
 # Installation
 
-The latest published release is **[v0.16.0](https://github.com/yinnho/diting/releases/tag/v0.16.0)**. The installer resolves GitHub's latest release automatically.
+The latest published release is **[v0.17.0](https://github.com/yinnho/diting/releases/tag/v0.17.0)**. The installer resolves GitHub's latest release automatically.
 
 ## Homebrew (macOS & Linux — recommended)
 
@@ -52,6 +52,8 @@ diting mcp
 Useful environment / CLI controls:
 
 - `DITING_BIND=127.0.0.1:8089` — restrict listener to loopback or choose a custom port.
+- `DITING_CONTEXTS_PER_ISOLATE=4` — `1→N` V8 Isolate pooling density (`4` default, `8` high-density, `1` strict 1:1 Isolate isolation).
+- `DITING_SESSION_PAGE_LIMIT=0` / `DITING_DOMAIN_RATE_PER_MIN=0` — both default to `0` (unlimited) in `v0.17.0` for 24-hour self-hosted workflows; set a positive integer to enforce caps.
 - `--disable-webmcp` or `DITING_WEBMCP=0` — turn off native WebMCP (enabled by default).
 - `GET /doctor` — inspect compiled capabilities (`screenshot`, `stealth`, `authoring`) and runtime status.
 

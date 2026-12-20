@@ -1,6 +1,30 @@
 # Benchmarks
 
-All figures below correspond to the latest published release **[v0.16.0](https://github.com/yinnho/diting/releases/tag/v0.16.0)** (`5c113cca` / `34410c5b` / `d1e66062`) unless explicitly labeled as an earlier measurement. Scope boundaries and caveats are stated next to every number.
+The latest published release is **[v0.17.0](https://github.com/yinnho/diting/releases/tag/v0.17.0)**. Each measurement below states the exact release and scope it was measured on.
+
+## 0. Native V8 Kernel Speedup (`v0.17.0`) & Memory Footprint (`v0.16.3`)
+
+### Native V8 kernel benchmarks (`v0.17.0`, Release binary `@ 0d44cfcb`)
+
+| Workload | Before Kernel Overhaul | `v0.17.0` | Delta |
+| --- | ---: | ---: | ---: |
+| DOM 1500 JS latency | `120.7 ms` | **`18.4 ms`** | **`6.56×` faster** (CPU `-71.8%`) |
+| `getComputedStyle` hot path | baseline | **`12.99×` faster** | Native realm cache + zero WeakMap |
+| 600-control `/state` extraction | baseline | **`5.15×` faster** | Native `DomTree` + layout walk |
+| 3 real-world SPAs (wall-clock) | `12.34 s` | **`6.62 s`** | **`-46.4%`** |
+| 3 real-world SPAs (CPU time) | `9.87 s` | **`4.59 s`** | **`-53.5%`** |
+| 4-tab idle CPU | — | **`0.01 s / 2 s`** | Effectively idle |
+
+### Memory footprint & `1→N` V8 pooling (`v0.16.3`, macOS `vmmap` PhysFP / RSS, `DITING_EPHEMERAL=1`)
+
+| Scenario | Before (`v0.16.0`) | `v0.16.3` (`K=4` default) | `v0.16.3` (`K=8` high-density) | Delta |
+| --- | ---: | ---: | ---: | ---: |
+| **Cold start (0 sessions)** | 32.5 MB (58.3 MB RSS) | **7.2 MB** (11.9 MB RSS, 12T) | **7.1 MB** (11.8 MB RSS, 12T) | **-78.0% PhysFP** |
+| **10 concurrent V8 sessions** | 125.0 MB (164.1 MB RSS, 26T) | **67.5 MB** (+5.00 MB/tab) | **56.2 MB** (+3.74 MB/tab) | **-46.0% / -55.0%** |
+| **After closing all 10 sessions** | 203.9 MB | **14.9 MB** (16T) | **15.3 MB** (16T) | **-92.7% / -92.5%** |
+| **Full Heavy GitHub SPA (3,077 nodes)** | ~218 MB | **84.9 MB → 23.7 MB** closed | **90.3 MB → 22.8 MB** closed | **-61.1% live** |
+
+Sequential 4 heavy SPAs (`github` → `bilibili` → `zhihu` → `juejin`, `K=4`): Diting post-close PhysFP stays flat at **`23.7 → 23.6 → 24.8 → 25.0 MB`** (vs. Lightpanda 1.0.9's `38.7 → 57.6 → 60.3 → 51.1 MB`; scope note: Lightpanda has no CSS/layout/font/screenshot engine and supports 1 BrowserContext, while Diting runs full CSS/layout/CPU-paint and 10 isolated contexts).
 
 ## 1. Official upstream `web-platform-tests` Tier-A 47-suite core pack (`v0.16.0`)
 
