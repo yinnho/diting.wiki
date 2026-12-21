@@ -6,6 +6,10 @@ Diting is built for agents that need to see, read, find, act, and remember a pag
 
 The latest published release is **[v0.18.0](https://github.com/yinnho/diting/releases/tag/v0.18.0)** (5-platform prebuilt binaries: macOS Apple Silicon arm64, Linux x86_64 gnu & static musl, Linux arm64 musl, Windows x86_64; Homebrew tap `brew install yinnho/tap/diting`; Scoop `yinnho/scoop-bucket`; AUR `diting-bin`; official MCP Registry `io.github.yinnho/diting@0.18.0`).
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig9-v0180-engine-comparison-en.png" width="760" alt="Where each agent browser is strong: Diting v0.18 vs Crawl4AI, Lightpanda, Chrome/Playwright, Firecrawl, and Browser Use across 7 real-world dimensions.">
+</p>
+
 ## Start here
 
 - [Installation](Installation)

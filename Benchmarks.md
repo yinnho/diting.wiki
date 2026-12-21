@@ -2,6 +2,10 @@
 
 The latest published release is **[v0.18.0](https://github.com/yinnho/diting/releases/tag/v0.18.0)**. Each measurement below states the exact release and scope it was measured on.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig9-v0180-engine-comparison-en.png" width="760" alt="Where each agent browser is strong: Diting v0.18 vs Crawl4AI, Lightpanda, Chrome/Playwright, Firecrawl, and Browser Use across 7 real-world dimensions.">
+</p>
+
 ## 0. Native V8 Kernel Speedup (`v0.17.0`) & Memory Footprint (`v0.16.3`)
 
 ### Native V8 kernel benchmarks (`v0.17.0`, Release binary `@ 0d44cfcb`)

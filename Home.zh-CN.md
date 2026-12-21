@@ -6,6 +6,10 @@ Diting 面向需要看、读、找、操作和记住页面的 Agent，坚持本�
 
 当前最新正式发布版本是 **[v0.18.0](https://github.com/yinnho/diting/releases/tag/v0.18.0)**（五平台预编译包含纯静态 `x86_64-unknown-linux-musl`、Homebrew `brew install yinnho/tap/diting`、Scoop `yinnho/scoop-bucket`、AUR `diting-bin`、官方 MCP Registry `io.github.yinnho/diting@0.18.0`）。
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig9-v0180-engine-comparison-zh.png" width="760" alt="主流 Agent 浏览器引擎横向对比：Diting v0.18 对比 Crawl4AI、Lightpanda、Chrome/Playwright、Firecrawl 自托管与 Browser Use。">
+</p>
+
 ## 从这里开始
 
 - [安装](Installation)
