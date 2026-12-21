@@ -2,6 +2,32 @@
 
 Current published release: **[v0.18.0](https://github.com/yinnho/diting/releases/tag/v0.18.0)**. All charts below match the repository README and live [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md).
 
+## v0.18.0 Multi-Engine Comparison Suite
+
+### Where each agent browser is strong (6 engines × 7 dimensions)
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig9-v0180-engine-comparison-en.png" width="760" alt="Where each agent browser is strong: Diting v0.18 vs Crawl4AI, Lightpanda, Chrome/Playwright, Firecrawl, and Browser Use.">
+</p>
+
+### Token cost per task (1,560 vs 18,918 tokens across 10 tasks)
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig10-token-cost-lollipop-en.png" width="760" alt="The same 10 agent tasks cost 1,560 or 18,918 tokens: Diting native primitives vs Chrome 159 / Lightpanda CDP loops.">
+</p>
+
+### Compatibility vs. Memory Footprint (Pareto Frontier)
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig11-compat-vs-memory-pareto-en.png" width="840" alt="Lexbench 0.4.2 Compatibility vs. Resident Memory Footprint Pareto Frontier.">
+</p>
+
+### Self-Hosted Agent Browser Scorecard
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig12-agent-browser-scorecard-en.png" width="840" alt="Self-Hosted Agent Browser Scorecard: 6 engines across 6 production dimensions.">
+</p>
+
 ## v0.16.0 charts
 
 ### Official upstream WPT Tier-A 47-suite evolution

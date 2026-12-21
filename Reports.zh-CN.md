@@ -2,6 +2,32 @@
 
 当前最新正式发布版本：**[v0.18.0](https://github.com/yinnho/diting/releases/tag/v0.18.0)**。以下图表均与仓库 README 及实时 [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md) 保持一致。
 
+## v0.18.0 多竞品横向对比系列图
+
+### 主流 Agent 浏览器引擎实力对比（6 引擎 × 7 维度）
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig9-v0180-engine-comparison-zh.png" width="760" alt="主流 Agent 浏览器引擎横向对比雷达图。">
+</p>
+
+### 10 项真实任务 Token 账单对比（1,560 vs 18,918 Token）
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig10-token-cost-lollipop-zh.png" width="760" alt="同样的 10 个 Agent 任务，消耗 1,560 还是 18,918 Token 对比图。">
+</p>
+
+### 网页兼容性 vs 内存占用帕累托前沿
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig11-compat-vs-memory-pareto-zh.png" width="840" alt="Lexbench 0.4.2 兼容性与内存占用帕累托黄金象限对比图。">
+</p>
+
+### 自托管 Agent 浏览器实战总榜
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig12-agent-browser-scorecard-zh.png" width="840" alt="自托管 Agent 浏览器实战总榜（6 引擎 × 6 指标）。">
+</p>
+
 ## v0.16.0 核心图表
 
 ### 官方上游 WPT Tier-A 47 套件实测演进
