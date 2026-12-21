@@ -1,6 +1,6 @@
 # Reports
 
-Current published release: **[v0.16.0](https://github.com/yinnho/diting/releases/tag/v0.16.0)**. All charts below match the repository README and live [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md).
+Current published release: **[v0.18.0](https://github.com/yinnho/diting/releases/tag/v0.18.0)**. All charts below match the repository README and live [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md).
 
 ## v0.16.0 charts
 

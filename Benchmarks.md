@@ -1,6 +1,6 @@
 # Benchmarks
 
-The latest published release is **[v0.17.0](https://github.com/yinnho/diting/releases/tag/v0.17.0)**. Each measurement below states the exact release and scope it was measured on.
+The latest published release is **[v0.18.0](https://github.com/yinnho/diting/releases/tag/v0.18.0)**. Each measurement below states the exact release and scope it was measured on.
 
 ## 0. Native V8 Kernel Speedup (`v0.17.0`) & Memory Footprint (`v0.16.3`)
 

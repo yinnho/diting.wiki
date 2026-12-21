@@ -1,6 +1,6 @@
 # 图表与报告（中文）
 
-当前最新正式发布版本：**[v0.16.0](https://github.com/yinnho/diting/releases/tag/v0.16.0)**。以下图表均与仓库 README 及实时 [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md) 保持一致。
+当前最新正式发布版本：**[v0.18.0](https://github.com/yinnho/diting/releases/tag/v0.18.0)**。以下图表均与仓库 README 及实时 [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md) 保持一致。
 
 ## v0.16.0 核心图表
 

@@ -1,6 +1,6 @@
 # Installation
 
-The latest published release is **[v0.17.0](https://github.com/yinnho/diting/releases/tag/v0.17.0)**. The installer resolves GitHub's latest release automatically.
+The latest published release is **[v0.18.0](https://github.com/yinnho/diting/releases/tag/v0.18.0)**. The installer resolves GitHub's latest release automatically.
 
 ## Homebrew (macOS & Linux — recommended)
 
@@ -10,7 +10,7 @@ brew install yinnho/tap/diting
 
 Official tap: [`yinnho/homebrew-tap`](https://github.com/yinnho/homebrew-tap) (SHA-256 verified release archives for macOS Apple Silicon and Linux `x86_64`/`arm64`).
 
-## One-line installer (all 4 platforms including Windows git-bash)
+## One-line installer (all 5 platforms including static Linux x86_64 musl & Windows git-bash)
 
 Download the script, inspect it, then run it. The installer detects your platform, verifies SHA-256 checksums, and runs `diting doctor`.
 
@@ -19,10 +19,11 @@ curl -fsSL https://raw.githubusercontent.com/yinnho/diting/main/install.sh -o in
 less install.sh && sh install.sh
 ```
 
-Prebuilt 4-platform release archives (`.tar.gz` / `.zip` + `.sha256`) are published on [GitHub Releases](https://github.com/yinnho/diting/releases/latest):
+Prebuilt 5-platform release archives (`.tar.gz` / `.zip` + `.sha256`) are published on [GitHub Releases](https://github.com/yinnho/diting/releases/latest):
 
 - macOS Apple Silicon (`aarch64-apple-darwin`)
 - Linux x86_64 glibc (`x86_64-unknown-linux-gnu`)
+- Linux x86_64 static musl (`x86_64-unknown-linux-musl` — zero-dependency, CentOS 7 / Ubuntu 22.04 / Alpine)
 - Linux arm64 musl (`aarch64-unknown-linux-musl`)
 - Windows x86_64 (`x86_64-pc-windows-msvc`)
 
