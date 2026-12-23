@@ -2,10 +2,10 @@
 
 Diting ships **both** sides of the agent tool story inside the same zero-Chromium, zero-Node.js binary:
 
-1. **Built-in 15-Tool MCP JSON-RPC 2.0 Stdio Server (`diting mcp`)** — connect Claude Code, Claude Desktop, Cursor, or Codex directly to Diting with zero Node.js required (published on the official MCP Registry as `io.github.yinnho/diting`).
+1. **Built-in 16-Tool MCP JSON-RPC 2.0 Stdio Server (`diting mcp`)** — connect Claude Code, Claude Desktop, Cursor, or Codex directly to Diting with zero Node.js required (published on the official MCP Registry as `io.github.yinnho/diting`).
 2. **Native WebMCP (enabled by default)** — discover and invoke *page-defined* typed tools exposed directly by websites instead of burning context tokens on screenshots and raw DOM dumps.
 
-## 1. Built-in 15-Tool MCP Stdio Server (`diting mcp`)
+## 1. Built-in 16-Tool MCP Stdio Server (`diting mcp`)
 
 Configure your MCP client to spawn `diting mcp` directly:
 
@@ -20,9 +20,9 @@ Configure your MCP client to spawn `diting mcp` directly:
 }
 ```
 
-Included 15 tools cover page extraction (`diting_fetch` with `format: "citations"`, `chunks`, `tables`, `exclude_selectors`), 21-engine meta-search (`diting_search`), site URL discovery (`diting_map`), pure-CPU screenshots (`diting_screenshot`), stateful browser sessions (`create`, `navigate`, `snapshot`, `click`, `input`, `eval`, `close`), flow replay, and WebMCP tool discovery/invocation.
+Included 16 tools cover page extraction (`diting_fetch` with `format: "citations"`, `chunks`, `tables`, `exclude_selectors`, `disable_css`, `wait_ms`), symlink-safe binary downloads (`diting_download`), 21-engine meta-search (`diting_search`), site URL discovery (`diting_map`), health (`diting_health`), stateful browser sessions (`create`, `navigate`, `snapshot`, `click`, `input`, `eval`, `verdict`, `close`), flow replay (`diting_flow_run`), and WebMCP tool discovery/invocation (`diting_webmcp_list`, `diting_webmcp_call`).
 
-## 2. Three Native WebMCP Surfaces in Diting v0.16.0
+## 2. Three Native WebMCP Surfaces in Diting v0.18.4
 
 1. **Declarative HTML forms (zero JS):** Any HTML `<form toolname="..." tooldescription="...">` with labeled inputs is automatically registered as a typed WebMCP tool (try it live on [diting.aginx.net/wpt.html](https://diting.aginx.net/wpt.html), listed on [Awesome WebMCP Sites](https://github.com/LF3551/awesome-webmcp-sites)).
 2. **Imperative JavaScript API:** Pages can register, update, and unregister tools dynamically via `document.modelContext` / `navigator.modelContext`.

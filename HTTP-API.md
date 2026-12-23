@@ -27,7 +27,9 @@ curl -sS -X POST http://127.0.0.1:8089/fetch \
 
 - `format: "citations"` (or `reference_links: true`) folds inline URLs into numbered `[text][1]` references + structured `references[]`.
 - `chunks: true` (with optional `chunk_max_chars`) splits Markdown along heading hierarchy into RAG chunks.
-- `tables: true` extracts HTML tables as structured JSON rows.
+- `tables: true` extracts HTML tables as structured JSON rows (deferred until post-SPA settle in `v0.18.4`).
+- `disable_css: true` skips external stylesheet downloads while dispatching `load` events so CSS chunk promises never stall (`v0.18.3`).
+- `wait_ms` waits for late SPA mutations after `domcontentloaded`/`load` (`v0.18.3`).
 - `js_extract` runs an extraction expression inside the page's V8 context and returns structured JSON.
 
 ## Drop-in Firecrawl v1/v2 compatibility

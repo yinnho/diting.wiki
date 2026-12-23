@@ -1,6 +1,6 @@
 # Reports
 
-Current published release: **[v0.18.0](https://github.com/yinnho/diting/releases/tag/v0.18.0)**. All charts below match the repository README and live [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md).
+Current published release: **[v0.18.4](https://github.com/yinnho/diting/releases/tag/v0.18.4)**. All charts below match the repository README and live [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md).
 
 ## v0.18.0 Multi-Engine Comparison Suite
 
@@ -28,13 +28,21 @@ Current published release: **[v0.18.0](https://github.com/yinnho/diting/releases
   <img src="https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig12-agent-browser-scorecard-en.png" width="840" alt="Self-Hosted Agent Browser Scorecard: 6 engines across 6 production dimensions.">
 </p>
 
-## v0.16.0 charts
+## v0.18.4 Official Upstream WPT Tier-A Charts (`88.02%`, `+486` cases, `18m38s`)
 
 ### Official upstream WPT Tier-A 47-suite evolution
 
-![Diting v0.16.0 official upstream WPT Tier-A 47-suite progression from 43.97% to 81.20% (8,256 / 10,167 cases; 98.91% subtests; WebCryptoAPI 100%). Curated 47-suite core subset, not full upstream WPT.](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig4-wpt-tier-a-evolution-en.png)
+![Diting v0.18.4 official upstream WPT Tier-A 47-suite progression from 43.97% to 88.02% (8,949 / 10,167 cases; 99.33% subtests; 9 suites 100%; 18m38s). Curated 47-suite core subset, not full upstream WPT.](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig4-wpt-tier-a-evolution-en.png)
 
-Single unadjusted run on `v0.16.0` (`5c113cca`, `web-platform-tests @ 006e026e82`): **8,256 / 10,167 cases (81.20%, +897 vs. `v0.15.0`)**, **1,449,414 / 1,465,330 subtests (98.91%)**; non-`encoding` 46 suites **6,962 / 8,855 (78.62%)**; `WebCryptoAPI` **338 / 338 (100.0%)**. Full breakdown: [Upstream WPT Tier-A (v0.16.0)](Upstream-WPT-Tier-A-v0.16.0), [interactive scorecard](https://diting.aginx.net/wpt.html), and [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md).
+### Top 12 suite breakthroughs (`v0.18.1` -> `v0.18.4`, `+486` cases)
+
+![Zero Chromium: +486 more WPT tests passed in Diting v0.18.4 across 12 top gaining suites.](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig14-wpt-v0184-gains-en.png)
+
+### Complete 47-suite scorecard across 8 web-platform domains
+
+![Complete 47-Suite Upstream WPT Scorecard for Diting v0.18.4: 8,949 / 10,167 (88.02%), 99.33% subtests, 9 suites 100%, 29 suites >= 90%.](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig13-wpt-47-suites-scorecard-en.png)
+
+Single unadjusted run on `v0.18.4` (`ef74b575`, `web-platform-tests @ 006e026e82`, `18m38s` / `-19.7%` vs `v0.18.1`): **8,949 / 10,167 cases (88.02%, +486 vs. `v0.18.1`, +693 vs. `v0.16.0`)**, **1,459,500 / 1,469,277 subtests (99.33%)**; non-`encoding` 46 suites **7,646 / 8,855 (86.35%)**; **9 suites at 100.0%** (`WebCryptoAPI` 338/338, `url` 79/79). Full breakdown: [Upstream WPT Tier-A (v0.18.4)](Upstream-WPT-Tier-A-v0.18.4), [interactive scorecard](https://diting.aginx.net/wpt.html), and [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md).
 
 ### v0.15.0 AI Agent token efficiency & WebMCP overview
 

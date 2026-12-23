@@ -1,4 +1,6 @@
-# Upstream WPT Tier-A 47-Suite Report (`v0.16.0`)
+# Upstream WPT Tier-A 47-Suite Report (`v0.16.0` — Historical Snapshot)
+
+> **Superseded:** See the latest [`v0.18.4` Upstream WPT Tier-A 47-Suite Report](Upstream-WPT-Tier-A-v0.18.4) (**8,949 / 10,167 = 88.02%**, 9 suites at 100%, 29 suites >= 90%, 18m38s) or the live scorecard at [diting.aginx.net/wpt.html](https://diting.aginx.net/wpt.html).
 
 ![Diting v0.16.0 official upstream WPT Tier-A 47-suite progression from 43.97% to 81.20%](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig4-wpt-tier-a-evolution-en.png)
 
