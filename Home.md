@@ -39,6 +39,6 @@ HTTP, Firecrawl v1/v2, CDP, and native WebMCP share port `8089` — and `diting 
 - **7.1–7.2 MB cold physical footprint & `1→N` V8 pooling (`v0.16.3` baseline):** `11.8–11.9 MB` cold RSS, 10 concurrent V8 sessions in `56.2–67.5 MB` (`+3.74–5.00 MB/session`), full 3,077-node GitHub SPA at `84.9 MB` reclaiming flat to `23.6–25.0 MB` across 4 sequential heavy SPAs (see [Benchmarks](Benchmarks)).
 - **Drop-in Firecrawl v1/v2, 16-tool `diting mcp`, native WebMCP & `-92.0%` agent tokens:** Numbered-citation Markdown (`format: "citations"`), heading-aware RAG `chunks`, HTML `tables` JSON, 21-engine meta-search, and 0-token replayable Flows.
 
-Engineering deep dive: [Hitting 100% WPT WebCryptoAPI and 4× Faster DOM Mutations](https://diting.aginx.net/blog/v0160-en.html) · Source & docs: [README](https://github.com/yinnho/diting/blob/main/README.md), [SKILL.md](https://github.com/yinnho/diting/blob/main/SKILL.md), [SECURITY.md](https://github.com/yinnho/diting/blob/main/SECURITY.md), [Discussions](https://github.com/yinnho/diting/discussions).
+Engineering deep dives: [88.02% Across 47 Upstream WPT Suites in a 7.1 MB Rust + V8 Engine (`v0.18.4`)](https://diting.aginx.net/blog/v0184-en.html) · [Pure-Rust WebCryptoAPI (`v0.16.0`)](https://diting.aginx.net/blog/v0160-en.html) · Source & docs: [README](https://github.com/yinnho/diting/blob/main/README.md), [SKILL.md](https://github.com/yinnho/diting/blob/main/SKILL.md), [SECURITY.md](https://github.com/yinnho/diting/blob/main/SECURITY.md), [Discussions](https://github.com/yinnho/diting/discussions).
 
 Apache-2.0.

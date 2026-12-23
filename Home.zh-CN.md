@@ -39,6 +39,6 @@ HTTP、Firecrawl v1/v2、CDP 与原生 WebMCP 共用同一 `:8089` 端口，同�
 - **7.1–7.2 MB 冷启动物理内存与 `1→N` V8 池化（`v0.16.3` 实测基线）**：`11.8–11.9 MB` 冷启动 RSS，10 并发 V8 会话仅 `56.2–67.5 MB`（单会话 `+3.74–5.00 MB`），完整 3,077 节点 GitHub SPA `84.9 MB`、连续 4 个重型 SPA 关闭后平直回落 `23.6–25.0 MB`（详见 [基准数据](Benchmarks)）。
 - **Firecrawl v1/v2 平替、16 工具 `diting mcp` 与省 92.0% Token**：支持编号引用 Markdown（`format: "citations"`）、按标题 RAG `chunks`、HTML 表格 JSON、21 引擎中文优先元搜索与 0-Token Flow 重放。
 
-工程深度复盘：[纯 Rust 拿下 100% WebCryptoAPI 与 4× DOM 变异热路径优化](https://diting.aginx.net/blog/v0160-zh.html) · 文档见 [README.zh-CN](https://github.com/yinnho/diting/blob/main/README.zh-CN.md)、[SKILL.md](https://github.com/yinnho/diting/blob/main/SKILL.md)、[SECURITY.md](https://github.com/yinnho/diting/blob/main/SECURITY.md)、[Discussions](https://github.com/yinnho/diting/discussions)。
+工程深度复盘：[零 Chromium、7.1 MB 的 Rust + V8 引擎拿下 47 套件官方 WPT 88.02%（`v0.18.4`）](https://diting.aginx.net/blog/v0184-zh.html) · [纯 Rust 拿下 100% WebCryptoAPI（`v0.16.0`）](https://diting.aginx.net/blog/v0160-zh.html) · 文档见 [README.zh-CN](https://github.com/yinnho/diting/blob/main/README.zh-CN.md)、[SKILL.md](https://github.com/yinnho/diting/blob/main/SKILL.md)、[SECURITY.md](https://github.com/yinnho/diting/blob/main/SECURITY.md)、[Discussions](https://github.com/yinnho/diting/discussions)。
 
 Apache-2.0。
