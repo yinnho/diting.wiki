@@ -10,6 +10,11 @@ The latest published release is **[v0.19.0](https://github.com/yinnho/diting/rel
   <img src="https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig9-v0180-engine-comparison-en.png" width="760" alt="Where each agent browser is strong: Diting v0.18 vs Crawl4AI, Lightpanda, Chrome/Playwright, Firecrawl, and Browser Use across 7 real-world dimensions.">
 </p>
 
+
+[![Diting v0.19.0 — 103 Milliseconds (Rust 1.101.0 + V8 15.8 / Chrome 158, Zero Chromium)](https://diting.aginx.net/videos/v0190-film-b-103ms.gif)](https://diting.aginx.net/videos/diting-v0190-film-b-103-milliseconds-en.mp4)
+
+*v0.19.0 Launch Films: [**103 Milliseconds (28s)**](https://diting.aginx.net/videos/diting-v0190-film-b-103-milliseconds-en.mp4) · [Inside One Binary (32s)](https://diting.aginx.net/videos/diting-v0190-film-a-inside-one-binary-en.mp4) · [10 Agents, 56 MB (34s)](https://diting.aginx.net/videos/diting-v0190-film-c-10-agents-56mb-en.mp4)*
+
 ## Start here
 
 - [Installation](Installation)

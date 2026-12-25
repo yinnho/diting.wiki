@@ -10,6 +10,11 @@ Diting 面向需要看、读、找、操作和记住页面的 Agent，坚持本�
   <img src="https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig9-v0180-engine-comparison-zh.png" width="760" alt="主流 Agent 浏览器引擎横向对比：Diting v0.18 对比 Crawl4AI、Lightpanda、Chrome/Playwright、Firecrawl 自托管与 Browser Use。">
 </p>
 
+
+[![Diting v0.19.0 — 103 毫秒发布片（Rust 1.101.0 + V8 15.8 / Chrome 158，零 Chromium）](https://diting.aginx.net/videos/v0190-film-b-103ms.gif)](https://diting.aginx.net/videos/diting-v0190-film-b-103-milliseconds-en.mp4)
+
+*v0.19.0 发布片：[**103 Milliseconds (28s)**](https://diting.aginx.net/videos/diting-v0190-film-b-103-milliseconds-en.mp4) · [Inside One Binary (32s)](https://diting.aginx.net/videos/diting-v0190-film-a-inside-one-binary-en.mp4) · [10 Agents, 56 MB (34s)](https://diting.aginx.net/videos/diting-v0190-film-c-10-agents-56mb-en.mp4)*
+
 ## 从这里开始
 
 - [安装](Installation)
