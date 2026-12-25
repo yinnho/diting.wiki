@@ -1,6 +1,6 @@
 # Installation
 
-The latest published release is **[v0.18.4](https://github.com/yinnho/diting/releases/tag/v0.18.4)**. The installer resolves GitHub's latest release automatically.
+The latest published release is **[v0.19.0](https://github.com/yinnho/diting/releases/tag/v0.19.0)** (Rust 1.101.0 · Edition 2024 · V8 15.8 / Chrome 158). The installer resolves GitHub's latest release automatically.
 
 ## Homebrew (macOS & Linux — recommended)
 
@@ -46,6 +46,9 @@ By default, `diting` listens on `0.0.0.0:8089`. Override the bind address with t
 DITING_BIND=127.0.0.1:8089 diting
 curl -sS http://127.0.0.1:8089/health
 curl -sS http://127.0.0.1:8089/doctor
+
+# One-command MCP setup for Claude Code / Cursor / OpenCode / Codex / Windsurf / VS Code / Claude Desktop
+diting setup claude-code
 
 # Or run the built-in 16-tool MCP stdio server directly (official MCP Registry: io.github.yinnho/diting)
 diting mcp

@@ -4,7 +4,7 @@
 
 Diting 面向需要看、读、找、操作和记住页面的 Agent，坚持本地/自托管单二进制路线，不另开托管浏览器云平台。
 
-当前最新正式发布版本是 **[v0.18.4](https://github.com/yinnho/diting/releases/tag/v0.18.4)**（五平台预编译包含纯静态 `x86_64-unknown-linux-musl`、Homebrew `brew install yinnho/tap/diting`、Scoop `yinnho/scoop-bucket`、AUR `diting-bin`、官方 MCP Registry `io.github.yinnho/diting@0.18.4`）。
+当前最新正式发布版本是 **[v0.19.0](https://github.com/yinnho/diting/releases/tag/v0.19.0)**（Rust 1.101.0 · Edition 2024 · V8 15.8 / Chrome 158；五平台预编译包含纯静态 `x86_64-unknown-linux-musl`、Homebrew `brew install yinnho/tap/diting`、Scoop `yinnho/scoop-bucket`、AUR `diting-bin`、官方 MCP Registry `io.github.yinnho/diting@0.19.0`）。
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig9-v0180-engine-comparison-zh.png" width="760" alt="主流 Agent 浏览器引擎横向对比：Diting v0.18 对比 Crawl4AI、Lightpanda、Chrome/Playwright、Firecrawl 自托管与 Browser Use。">
@@ -17,7 +17,7 @@ Diting 面向需要看、读、找、操作和记住页面的 Agent，坚持本�
 - [CDP 与 Playwright](CDP-and-Playwright)
 - [WebMCP 与内置 MCP Stdio](WebMCP)
 - [基准数据](Benchmarks)
-- [官方上游 WPT Tier-A 47 套件实测（v0.18.4）](Upstream-WPT-Tier-A-v0.18.4)
+- [官方上游 WPT Tier-A 47 套件实测（v0.19.0）](Upstream-WPT-Tier-A-v0.19.0)
 - [图表与报告](Reports.zh-CN)
 - [English home](Home)
 
@@ -30,9 +30,11 @@ HTTP、Firecrawl v1/v2、CDP 与原生 WebMCP 共用同一 `:8089` 端口，同�
 - **CDP。** Playwright 可通过 `chromium.connectOverCDP("http://127.0.0.1:8089")` 直接接入（含 `browser.new_context()`），可运行 CDP 冒烟测试 **62 / 62（100%）** 通过。
 - **原生 WebMCP（默认开启）。** 支持命令式 `document.modelContext`、声明式 HTML `<form toolname="...">` 零 JS 表单工具与 CDP `WebMCP` 域（60s 档 **71 / 71**）。
 
-## v0.18.1 – v0.18.4 核心亮点
+## v0.18.4 – v0.19.0 核心亮点
 
-- **官方上游 WPT Tier-A 47 套件突破 `88.02%`（`v0.18.4`，`@ 006e026e82`）**：单次无重试实测 **8,949 / 10,167（88.02%，较 `v0.18.1` +486 题、较 `v0.16.0` +693 题、较基线 +4,487 题）**、子断言 **99.33%**，全量耗时从 `23m12s` 压至 **18m38s（-19.7%）**；**9 套件 100% 满分**（含纯 Rust `WebCryptoAPI` 338/338 与 **`url` 79/79**）、**29 套件 ≥ 90%**、**37 套件 ≥ 80%**，不含 `encoding` 的 46 套件达 **86.35%**（[交互看板](https://diting.aginx.net/wpt.html) · [47 套件明细](Upstream-WPT-Tier-A-v0.18.4)）。明确说明：这是精选 47 套件核心子集，不是完整上游 WPT 全仓库。
+- **Rust 1.101.0 + Edition 2024 + V8 15.8（Chrome 158）与 5.25× SPA 提速（`v0.19.0`）**：全仓 15 个自研 crate 升级至 **Rust 1.101.0** / **Edition 2024** / Cargo `resolver = "3"` 并开启零路径泄露 `trim-paths = "object"` 发布构建，嵌入式 JS 引擎直升 **`rusty_v8 158.1.0`**（**V8 `15.8.62.23`**）；实测 **Tailwind 4K** `570.6 ms → 108.7 ms`（**5.25×**）、**`dispatchEvent` 5K** `192.63 ms → 19.25 ms`（**10.0×**）、**`getComputedStyle` 1500** `39.75 ms → 15.75 ms`（**2.52×**）、**Reflow 5×** `108.4 ms → 67.5 ms`（**-37.7%**），冷启动 `77.0 ms`、视口 PNG 截图 `11.3 ms`。
+- **官方上游 WPT Tier-A 47 套件冲破 `92.40%`（`v0.19.0`，`@ 006e026e82`）**：单次无重试实测 **9,394 / 10,167（92.40%，较 `v0.18.4` +445 题且全 47 套件零回归、较基线 +4,932 题）**、子断言 **99.43%**，全量耗时从 `18m38s` 再压至 **14m33s（-21.9%）**；**11 套件 100% 满分**（新增 `workers` 236/236 与 `cors` 25/25，含 `WebCryptoAPI` 338/338 与 `url` 79/79）、**36 套件 ≥ 90%**、**41 套件 ≥ 80%**，不含 `encoding` 的 46 套件首次跨过 **91.36%**（[交互看板](https://diting.aginx.net/wpt.html) · [47 套件明细](Upstream-WPT-Tier-A-v0.19.0) · [`wptreport.json.gz`](https://diting.aginx.net/wpt/wptreport-v0.19.0-tier-a-47-suites.json.gz)）。明确说明：这是精选 47 套件核心子集，不是完整上游 WPT 全仓库。
+- **四重 Realm 隔离世界对齐、Playwright 非阻塞点击/文件选择器与 `diting setup`（`v0.18.5`–`v0.19.0`）**：收口主世界 / CDP 隔离世界 / 子 `<iframe>` / Worker 膜不变量并加入 `scripts/gate_realm.py` CI 门禁；补齐原生 `diting#g:fcQueue` 文件选择器抽取、`<input type="file">` 点击激活、有界解析器媒体加载及 25ms 延迟链接导航窗口（点击后 `CallOn`/`ReleaseObject`/`Page.enable` 不再被慢速导航阻塞，WebStone Headless L2 **181/181**、L1 `raw_cdp` **374/375**、Playwright **133/133**）；新增 `diting setup <客户端>` 一条命令自动写入 7 大 MCP 客户端配置。
 - **Round 3 全仓安全、隔离与质量加固（Waves Q–T 50/50 项清零，`v0.18.4`）**：清零全部 11 项 P0（`NodeList` 独占 InternalField、`v8::Private` `swCspMeta`/`BroadcastChannel`、3 条 iframe 沙箱逃逸、安全 HTTP/1.1 解析器、`foreground::drain` 看门狗与 UTF-8/递归护栏）、24 项 P1（私有 CSP、ESM 每跳 CORS/CSP、fail-closed SSRF、Observer 复用、单栈归一）与 15 项 P2（防符号链接 `diting_download`、SVG/`data:` `<img>` 光栅化、10 热点大文件拆分、默认特性 CI 矩阵）。
 - **大型 ES Module 图、`disable_css`/`wait_ms`、多会话隔离与百倍 CSSOM 变量（`v0.18.2`–`v0.18.3`）**：ES Module 并发上限 `64 → 1024`（24 并发信号量）、跨域 CDN `Origin` CORS 与 `<link rel="modulepreload">` 修复；`/fetch` 与 `diting_fetch` 支持 `disable_css`/`wait_ms`（LexBench Web Fetch 超时降 67%）；按 DOM 纪元缓存 `:root` 自定义属性枚举（提速 104×–125×）；根治 `SharedIsolate` 跨上下文微任务与 `foreground::drain` 泄漏；`flow http` 接入 `diting_net::hedge` 代理容灾。
 - **真实每 iframe 独立 `v8::Context`、静态 `x86_64-linux-musl` 与纯原生 V8 内核（`v0.17.0`–`v0.18.0`）**：每 iframe 独立 `v8::Context` Realm；16 轮单栈安全收敛；零依赖纯静态 Linux x86_64 musl；原生 Rust `BinaryHeap` 事件循环；DOM1500 快 `6.56×`、`getComputedStyle` 快 `12.99×`、3 真实 SPA CPU `-53.5%` / 墙钟 `-46.4%`。

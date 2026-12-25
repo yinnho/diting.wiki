@@ -1,6 +1,6 @@
 # 图表与报告（中文）
 
-当前最新正式发布版本：**[v0.18.4](https://github.com/yinnho/diting/releases/tag/v0.18.4)**。以下图表均与仓库 README 及实时 [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md) 保持一致。
+当前最新正式发布版本：**[v0.19.0](https://github.com/yinnho/diting/releases/tag/v0.19.0)**（Rust 1.101.0 · Edition 2024 · V8 15.8 / Chrome 158）。以下图表均与仓库 README 及实时 [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md) 保持一致。
 
 ## v0.18.0 多竞品横向对比系列图
 
@@ -28,21 +28,21 @@
   <img src="https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig12-agent-browser-scorecard-zh.png" width="840" alt="自托管 Agent 浏览器实战总榜（6 引擎 × 6 指标）。">
 </p>
 
-## v0.18.4 官方上游 WPT Tier-A 核心图表（`88.02%`，`+486` 题，`18m38s`）
+## v0.19.0 官方上游 WPT Tier-A 核心图表（`92.40%`，`+445` 题，`14m33s`）
 
 ### 官方上游 WPT Tier-A 47 套件实测演进
 
-![Diting v0.18.4 官方上游 WPT Tier-A 47 套件演进（43.97% -> 88.02%，8,949 / 10,167 用例，子断言 99.33%，9 套件 100%，18m38s）。明确说明为精选 47 套件核心子集，非完整上游 WPT。](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig4-wpt-tier-a-evolution.png)
+![Diting v0.19.0 官方上游 WPT Tier-A 47 套件演进（43.97% -> 92.40%，9,394 / 10,167 用例，子断言 99.43%，11 套件 100%，14m33s）。明确说明为精选 47 套件核心子集，非完整上游 WPT。](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig4-wpt-tier-a-evolution.png)
 
-### 涨幅 Top 12 套件跃升对比（`v0.18.1` -> `v0.18.4`，`+486` 题）
+### 涨幅 Top 12 套件跃升对比（`v0.18.4` -> `v0.19.0`，`+445` 题，0 回归）
 
-![零 Chromium，Diting v0.18.4 较 v0.18.1 再多过 486 道官方 WPT 涨幅 Top 12 套件。](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig14-wpt-v0184-gains-zh.png)
+![零 Chromium，Diting v0.19.0 较 v0.18.4 再多过 445 道官方 WPT 涨幅 Top 12 套件。](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig14-wpt-v0190-gains-zh.png)
 
 ### 全量 47 套件 8 大能力域完整成绩单
 
-![Diting v0.18.4 官方上游 WPT 全量 47 套件完整成绩单：8,949 / 10,167（88.02%）、子断言 99.33%、9 套件 100%、29 套件 >= 90%。](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig13-wpt-47-suites-scorecard-zh.png)
+![Diting v0.19.0 官方上游 WPT 全量 47 套件完整成绩单：9,394 / 10,167（92.40%）、子断言 99.43%、11 套件 100%、36 套件 >= 90%。](https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig13-wpt-47-suites-scorecard-zh.png)
 
-`v0.18.4`（提交 `ef74b575`，`web-platform-tests @ 006e026e82`，单次耗时 `18m38s` / 提速 `-19.7%`）单次无重试实测：**8,949 / 10,167 用例（88.02%，较 `v0.18.1` +486 题、较 `v0.16.0` +693 题）**、**1,459,500 / 1,469,277 子断言（99.33%）**；排除 `encoding` 后其余 46 套件 **7,646 / 8,855（86.35%）**；**9 套件 100.0% 满分**（含 `WebCryptoAPI` 338/338 与 `url` 79/79）。详见 [Upstream WPT Tier-A (v0.18.4)](Upstream-WPT-Tier-A-v0.18.4)、[交互看板](https://diting.aginx.net/wpt.html) 与 [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md)。
+`v0.19.0`（提交 `fbcd5f12`，Rust 1.101.0 + V8 15.8，`web-platform-tests @ 006e026e82`，单次耗时 `14m33s` / 再提速 `-21.9%`）单次无重试实测：**9,394 / 10,167 用例（92.40%，较 `v0.18.4` +445 题且全 47 套件零回归、较基线 +4,932 题）**、**1,462,750 / 1,471,188 子断言（99.43%）**；排除 `encoding` 后其余 46 套件首次突破 **91.36%**（`8,090 / 8,855`）；**11 套件 100.0% 满分**（含 `WebCryptoAPI` 338/338、`workers` 236/236、`url` 79/79、`cors` 25/25）。详见 [Upstream WPT Tier-A (v0.19.0)](Upstream-WPT-Tier-A-v0.19.0)、[交互看板](https://diting.aginx.net/wpt.html)、[`wptreport.json.gz`](https://diting.aginx.net/wpt/wptreport-v0.19.0-tier-a-47-suites.json.gz) 与 [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md)。
 
 ### v0.15.0 Agent Token 效率与多 Isolate 总览
 

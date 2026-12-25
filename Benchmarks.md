@@ -1,12 +1,25 @@
 # Benchmarks
 
-The latest published release is **[v0.18.4](https://github.com/yinnho/diting/releases/tag/v0.18.4)**. Each measurement below states the exact release and scope it was measured on.
+The latest published release is **[v0.19.0](https://github.com/yinnho/diting/releases/tag/v0.19.0)** (Rust 1.101.0 · Edition 2024 · V8 15.8 / Chrome 158). Each measurement below states the exact release and scope it was measured on.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig9-v0180-engine-comparison-en.png" width="760" alt="Where each agent browser is strong: Diting v0.18 vs Crawl4AI, Lightpanda, Chrome/Playwright, Firecrawl, and Browser Use across 7 real-world dimensions.">
 </p>
 
-## 0. Native V8 Kernel Speedup (`v0.17.0`) & Memory Footprint (`v0.16.3`)
+## 0. Rust 1.101 + V8 15.8 Performance (`v0.19.0`), Native Kernel (`v0.17.0`) & Memory Footprint (`v0.16.3`)
+
+### Rust 1.101.0 + Edition 2024 + V8 `15.8.62.23` benchmarks (`v0.19.0`, Release binary `@ fbcd5f12`)
+
+| Workload | Pre-1.101 Baseline | `v0.19.0` (Rust 1.101 + V8 15.8) | Delta |
+| --- | ---: | ---: | ---: |
+| Tailwind 4K (4,000-node CSS/DOM/layout) | `570.6 ms` | **`108.7 ms`** | **`5.25×` faster** (`-18.5%` vs V8 15.2) |
+| `dispatchEvent` 5K | `192.63 ms` | **`19.25 ms`** | **`10.0×` faster** |
+| `getComputedStyle` 1500 | `39.75 ms` | **`15.75 ms`** | **`2.52×` faster** |
+| Reflow 5× | `108.4 ms` | **`67.5 ms`** | **`-37.7%`** (`-17.8%` vs V8 15.2) |
+| Cold start / Viewport PNG screenshot | — | **`77.0 ms` / `11.3 ms`** | Fast PNG `9.3 ms`, clip `1.3 ms` |
+| Binary size / Leaked host paths (`trim-paths`) | — | **`120.82 MB` / `0`** | Single binary, zero host paths |
+
+- **WebStone Headless / Playwright verification (`v0.19.0` / `fbcd5f12`):** L2 `web_platform` **181 / 181 (100.0%)** in `13.3s`, L1 `raw_cdp` **374 / 375 (99.7%)** in `12.8s`, Playwright L1+L2 **133 / 133 (100.0%)** in `22.5s`.
 
 ### Native V8 kernel benchmarks (`v0.17.0`, Release binary `@ 0d44cfcb`)
 
@@ -30,18 +43,18 @@ The latest published release is **[v0.18.4](https://github.com/yinnho/diting/rel
 
 Sequential 4 heavy SPAs (`github` → `bilibili` → `zhihu` → `juejin`, `K=4`): Diting post-close PhysFP stays flat at **`23.7 → 23.6 → 24.8 → 25.0 MB`** (vs. Lightpanda 1.0.9's `38.7 → 57.6 → 60.3 → 51.1 MB`; scope note: Lightpanda has no CSS/layout/font/screenshot engine and supports 1 BrowserContext, while Diting runs full CSS/layout/CPU-paint and 10 isolated contexts).
 
-## 1. Official upstream `web-platform-tests` Tier-A 47-suite core pack (`v0.18.4`)
+## 1. Official upstream `web-platform-tests` Tier-A 47-suite core pack (`v0.19.0`)
 
-Measured in a single unadjusted run against unmodified official Python `wptserve` (`web-platform-tests @ 006e026e82`, `10,167` executable testharness cases; `1,757` non-testharness files excluded; `18m38s / 1,117.90s`, **-19.7% faster** than `v0.18.1`). **This is a curated 47-suite core web-platform subset, not the full multi-ten-thousand-file upstream WPT repository.**
+Measured in a single unadjusted run against unmodified official Python `wptserve` (`web-platform-tests @ 006e026e82`, `10,167` executable testharness cases; `1,757` non-testharness files excluded; `14m33s / 872.79s`, **-21.9% faster** than `v0.18.4` and **-37.3% faster** than `v0.18.1`). **This is a curated 47-suite core web-platform subset, not the full multi-ten-thousand-file upstream WPT repository.**
 
 | Scope | Cases Passed | Case Rate | Subtests Passed | Subtest Rate |
 | --- | ---: | ---: | ---: | ---: |
-| **All 47 Tier-A suites** | **8,949 / 10,167** | **88.02%** | **1,459,500 / 1,469,277** | **99.33%** |
-| **Non-`encoding` 46 suites** | **7,646 / 8,855** | **86.35%** | **307,831 / 317,460** | **96.97%** |
+| **All 47 Tier-A suites** | **9,394 / 10,167** | **92.40%** | **1,462,750 / 1,471,188** | **99.43%** |
+| **Non-`encoding` 46 suites** | **8,090 / 8,855** | **91.36%** | **311,140 / 319,371** | **97.42%** |
 
-- Progression from initial Tier-A baseline: **43.97% -> 88.02% (+4,487 cases; +486 vs. `v0.18.1`, +824 vs. `v0.18.0`, +693 vs. `v0.16.0`)**.
-- **9 suites at 100%** (`WebCryptoAPI` 338/338 · 70,992/70,992 subtests, **`url` 79/79**, `user-timing` 59/59, `compression` 38/38, `html/webappapis/timers` 27/27, `urlpattern` 10/10, `fetch/data-urls` 5/5, `structured-clone` 3/3, `atob` 2/2), **29 suites >= 90%**, **37 suites >= 80%**.
-- Full suite-by-suite table and repro command: [Upstream WPT Tier-A (v0.18.4)](Upstream-WPT-Tier-A-v0.18.4), [interactive scorecard](https://diting.aginx.net/wpt.html), and live [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md).
+- Progression from initial Tier-A baseline: **43.97% -> 92.40% (+4,932 cases; +445 vs. `v0.18.4` with 0 regressions, +931 vs. `v0.18.1`, +1,138 vs. `v0.16.0`)**.
+- **11 suites at 100%** (`WebCryptoAPI` 338/338 · 70,992/70,992 subtests, **`workers` 236/236**, `url` 79/79, `user-timing` 59/59, `compression` 38/38, `html/webappapis/timers` 27/27, **`cors` 25/25**, `urlpattern` 10/10, `fetch/data-urls` 5/5, `structured-clone` 3/3, `atob` 2/2), **36 suites >= 90%**, **41 suites >= 80%**.
+- Full suite-by-suite table, raw `wpt.fyi` report ([`wptreport-v0.19.0-tier-a-47-suites.json.gz`](https://diting.aginx.net/wpt/wptreport-v0.19.0-tier-a-47-suites.json.gz)), and repro command: [Upstream WPT Tier-A (v0.19.0)](Upstream-WPT-Tier-A-v0.19.0), [interactive scorecard](https://diting.aginx.net/wpt.html), and live [`SCORECARD.md`](https://github.com/yinnho/diting/blob/main/tools/diting-wpt-runner/SCORECARD.md).
 
 ## 2. Official upstream WPT 18-suite baseline (`@ 645ac95d20`)
 
