@@ -6,7 +6,22 @@ The latest published release is **[v0.19.0](https://github.com/yinnho/diting/rel
   <img src="https://raw.githubusercontent.com/yinnho/diting/main/web/charts/fig9-v0180-engine-comparison-en.png" width="760" alt="Where each agent browser is strong: Diting v0.18 vs Crawl4AI, Lightpanda, Chrome/Playwright, Firecrawl, and Browser Use across 7 real-world dimensions.">
 </p>
 
-## 0. Rust 1.101 + V8 15.8 Performance (`v0.19.0`), Native Kernel (`v0.17.0`) & Memory Footprint (`v0.16.3`)
+## 0. Independent Third-Party WebStone Results (`v0.18.2`), Rust 1.101 + V8 15.8 Perf (`v0.19.0`) & Memory (`v0.16.3`)
+
+### Official Third-Party WebStone Leaderboard (Maintainer-Verified on `v0.18.2`, Dec 2026)
+
+- **WebMainBench (545 frozen pages, [`lexmount/webstone-site#56`](https://github.com/lexmount/webstone-site/pull/56#issuecomment-7979093738))**:
+
+| Browser | Overall | Text | Code | Formulas | Table Content | Table Structure | Mean ms | p50 ms | p95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Diting 0.18.2** | **67.53** | **60.33** | 91.13 | **86.70** | **55.79** | **43.70** | **463** | **103** | 1,326 |
+| Moli 1.1.31 | 55.53 | 41.66 | **91.76** | 63.41 | 49.37 | 31.43 | 475 | 450 | 775 |
+| Chromium 156.0.8078.108 | 49.86 | 38.77 | 78.66 | 46.32 | 55.26 | 30.32 | 1,968 | 1,463 | 2,120 |
+| Lightpanda 1.0.6 | 47.27 | 41.54 | 87.73 | 28.87 | 47.43 | 30.78 | 794 | 378 | 5,336 |
+| Kitesurf Beta (2026.11.15) | 46.19 | 37.09 | 76.26 | 46.56 | 46.39 | 24.62 | 617 | 580 | 784 |
+| Obscura 0.2.8 | 39.04 | 41.89 | 81.82 | 71.40 | 0.07 | 0.01 | 528 | 452 | 1,069 |
+
+- **LexBench Web Fetch (532 live tasks, [live leaderboard](https://webstone.lexmount.io/?track=webfetch) · [`lexmount/webstone#515`](https://github.com/lexmount/webstone/pull/515))**: Diting `0.18.2` led all 6 local configurations at **69.2% Full content** and **83.3% Main content** (prior to `v0.18.5`/`v0.19.0` improvements).
 
 ### Rust 1.101.0 + Edition 2024 + V8 `15.8.62.23` benchmarks (`v0.19.0`, Release binary `@ fbcd5f12`)
 
